@@ -13,6 +13,7 @@ export interface Post {
     excerpt: string;
     author?: string;
     category?: string;
+    image?: string;
     content?: string;
 }
 
@@ -38,6 +39,7 @@ export function getSortedPosts(): Post[] {
                 excerpt: data.excerpt || '',
                 author: data.author || 'Salowal Team',
                 category: data.category || 'General',
+                image: data.image || null,
             };
         });
 
@@ -71,6 +73,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
             excerpt: data.excerpt || '',
             author: data.author || 'Salowal Team',
             category: data.category || 'General',
+            image: data.image || null,
             content: contentHtml,
         };
     } catch {

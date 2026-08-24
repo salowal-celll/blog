@@ -56,6 +56,14 @@ export default function BlogLayout({
                 <main>{children}</main>
                 <Footer variant="main" />
 
+                {/* Google AdSense */}
+                <Script
+                    async
+                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9159823061679404"
+                    crossOrigin="anonymous"
+                    strategy="afterInteractive"
+                />
+
                 {/* Salowal Blog Google Analytics (G-T4J7GFNEDX) */}
                 <Script
                     src="https://www.googletagmanager.com/gtag/js?id=G-T4J7GFNEDX"

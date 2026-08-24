@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { getSortedPosts, formatDate } from '@/lib/posts';
+import { getSortedPosts, formatDate, Post } from '@/lib/posts';
 
 // Sample posts if none exist yet
-const samplePosts = [
+const samplePosts: Post[] = [
     {
         slug: 'finding-culturally-sensitive-therapist',
         title: 'How to Find a Culturally Sensitive Therapist',
@@ -47,7 +47,13 @@ export default function BlogHomePage() {
                     <div className="posts-grid">
                         {displayPosts.map((post) => (
                             <article key={post.slug} className="post-card">
-                                <div className="post-card-image">📝</div>
+                                <div className="post-card-image">
+                                    {post.image ? (
+                                        <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                    ) : (
+                                        '📝'
+                                    )}
+                                </div>
                                 <div className="post-card-content">
                                     <div className="post-card-meta">
                                         <span>{post.category}</span> • <span>{formatDate(post.date)}</span>

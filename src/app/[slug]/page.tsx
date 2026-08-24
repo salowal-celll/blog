@@ -57,6 +57,11 @@ export default async function PostPage({ params }: PageProps) {
             </section>
 
             <article className="post-content">
+                {post.image && (
+                    <div style={{ marginBottom: '2rem', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+                        <img src={post.image} alt={post.title} style={{ width: '100%', maxHeight: '420px', objectFit: 'cover', borderRadius: 'var(--radius-lg)' }} />
+                    </div>
+                )}
                 {post.content ? (
                     <div dangerouslySetInnerHTML={{ __html: post.content }} />
                 ) : (
