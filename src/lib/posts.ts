@@ -32,10 +32,14 @@ export function getSortedPosts(): Post[] {
             const fileContents = fs.readFileSync(fullPath, 'utf8');
             const { data } = matter(fileContents);
 
+            const rawDate = data.date
+                ? (data.date instanceof Date ? data.date.toISOString() : String(data.date))
+                : new Date().toISOString();
+
             return {
                 slug,
                 title: data.title || 'Untitled',
-                date: data.date || new Date().toISOString(),
+                date: rawDate,
                 excerpt: data.excerpt || '',
                 author: data.author || 'Salowal Team',
                 category: data.category || 'General',
@@ -43,7 +47,11 @@ export function getSortedPosts(): Post[] {
             };
         });
 
-    return allPosts.sort((a, b) => (a.date < b.date ? 1 : -1));
+    return allPosts.sort((a, b) => {
+        const timeA = new Date(a.date).getTime();
+        const timeB = new Date(b.date).getTime();
+        return timeB - timeA;
+    });
 }
 
 export function getAllPostSlugs(): string[] {
